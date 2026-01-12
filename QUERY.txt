@@ -1,0 +1,24 @@
+CREATE TABLE pelanggan (PelangganID INT(11) PRIMARY KEY auto_increment, NamaPelanggan VARCHAR(255), Alamat TEXT, NomorTelepon VARCHAR(15));
+
+CREATE TABLE penjualan (PenjualanID INT(11) PRIMARY KEY auto_increment, TanggalPenjualan DATE, TotalHarga DECIMAL(10,2), PelangganID INT(11), FOREIGN KEY (PelangganID) REFERENCES pelanggan(PelangganID));
+
+CREATE TABLE produk (ProdukID INT(11) PRIMARY KEY auto_increment, NamaProduk VARCHAR(255), Harga DECIMAL(10,2), Stok INT(11));
+
+CREATE TABLE detailpenjualan (DetailID INT(11) PRIMARY KEY auto_increment, PenjualanID INT(11), ProdukID INT(11), JumlahProduk INT(11), Subtotal DECIMAL(10,2), FOREIGN KEY (PenjualanID) REFERENCES penjualan(PenjualanID), FOREIGN KEY (ProdukID) REFERENCES produk(ProdukID));
+
+INSERT INTO pelanggan (PelangganID, NamaPelanggan, Alamat, NomorTelepon) VALUES 
+(1, "Engeline","Baloi Raya","085668499103");
+
+INSERT INTO produk (ProdukID, NamaProduk, Harga, Stok) VALUES
+(1, "Matcha Latte",35000,12);
+
+INSERT INTO detailpenjualan (DetailID, PenjualanID, ProdukID, JumlahProduk, Subtotal) VALUES
+(1,1,1,2,70000)
+
+INSERT INTO penjualan (PenjualanID, TanggalPenjualan, TotalHarga,PelangganID) VALUES
+(1, 2026-01-01, 70000, 1);
+
+SELECT pelanggan.NamaPelanggan, produk.NamaProduk, detailpenjualan.JumlahProduk, detailpenjualan.Subtotal FROM detailpenjualan JOIN penjualan ON detailpenjualan.PenjualanID=penjualan.PenjualanID JOIN pelanggan ON penjualan.PelangganID=pelanggan.PelangganID JOIN produk ON detailpenjualan.ProdukID=produk.ProdukID;
+
+SELECT * FROM pelanggan;
+

@@ -1,0 +1,10 @@
+Buat Query 
+
+TABEL: Penjualan, Pelanggan, Produk, Detail Penjualan.
+
+QUERY LIST: CREATE TABLE, DEFINE FOREIGN KEY, INSERT, ALL TYPE OF SEARCH, CEK STOK.
+
+TABEL pelanggan: PelangganID INT(11), NamaPelanggan VARCHAR(255), Alamat TEXT, NomorTelepon VARCHAR(15).
+TABEL penjualan: PenjualanID INT(11), TanggalPenjualan DATE, TotalHarga DECIMAL(10,2), PelangganID INT(11).
+TABEL detailpenjualan: DetailID INT(11), PenjualanID INT(11), ProdukID INT(11), JumlahProduk INT(11), Subtotal DECIMAL(10,2).
+TABEL produk: ProdukID INT(11), NamaProduk VARCHAR(255), Harga DECIMAL(10,2), Stok INT(11).
