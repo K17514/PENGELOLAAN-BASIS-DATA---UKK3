@@ -1,0 +1,54 @@
+1. Create Database
+2. Create table
+3. Lihat data
+4. Insert
+5. Update
+5. Lihat data
+6. Join
+7. Trigger stok
+8. Export import database
+
+CREATE DATABASE penjualan;
+
+USE penjualan
+
+CREATE TABLE pelanggan (PelangganID INT(11) PRIMARY KEY auto_increment, NamaPelanggan VARCHAR(255), Alamat TEXT, NomorTelepon VARCHAR(15));
+
+CREATE TABLE produk (ProdukID INT(11) PRIMARY KEY auto_increment, NamaProduk VARCHAR(255), Harga DECIMAL(10,2), Stok INT(11));
+
+CREATE TABLE penjualan (PenjualanID INT(11) PRIMARY KEY auto_increment, TanggalPenjualan DATE, TotalHarga DECIMAL(10,2), PelangganID INT(11),
+FOREIGN KEY (PelangganID) REFERENCES pelanggan(PelangganID));
+
+CREATE TABLE detailpenjualan (DetailID INT(11) PRIMARY KEY auto_increment, PenjualanID INT(11), ProdukID INT(11), JumlahProduk INT(11), Subtotal DECIMAL(10,2), FOREIGN KEY (PenjualanID) REFERENCES penjualan(PenjualanID), FOREIGN KEY (ProdukID) REFERENCES produk(ProdukID));
+
+SHOW TABLES;
+
+DESCRIBE produk;
+
+ALTER TABLE produk ADD tanggal INT;
+ALTER TABLE produk CHANGE tanggal tanggal DATETIME;
+ALTER TABLE produk DROP tanggal;
+
+
+INSERT INTO pelanggan (NamaPelanggan, Alamat, NomorTelepon) VALUES
+("Miku","Wifi","3939");
+INSERT INTO produk (NamaProduk, Harga, Stok) VALUES
+("Daun Bawang", 12000, 5);
+INSERT INTO penjualan (TanggalPenjualan, TotalHarga, PelangganID) VALUES
+(2026-01-12, 24000,1);
+INSERT INTO detailpenjualan (PenjualanID, ProdukID, JumlahProduk, Subtotal) VALUES
+(1,1,1,12000);
+
+UPDATE pelanggan SET NamaPelanggan="Teto" WHERE PelangganID=1
+
+SELECT * FROM produk
+
+SELECT pelanggan.NamaPelanggan, produk.NamaProduk, detailpenjualan.JumlahProduk, detailpenjualan.Subtotal, produk.Harga AS hargapersatuan FROM detailpenjualan
+JOIN penjualan ON detailpenjualan.PenjualanID=penjualan.PenjualanID 
+JOIN pelanggan ON penjualan.PelangganID=pelanggan.PelangganID
+JOIN produk ON detailpenjualan.ProdukID=produk.ProdukID
+
+
+
+
+
